@@ -17,6 +17,9 @@ export default defineConfig({
         v3_throwAbortReason: true,
         v3_singleFetch: true,
         v3_lazyRouteDiscovery: true,
+        // Faz o vite pré-otimizar as dependências na partida do `pnpm dev`; sem
+        // isso a primeira carga com cache vazio recarrega no meio e quebra.
+        unstable_optimizeDeps: true,
       },
     }),
     tsconfigPaths(),
